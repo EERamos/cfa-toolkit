@@ -161,7 +161,7 @@ def par_swap_rate(discount_factors, freq=1):
     return (1 - discount_factors[-1]) / (sum(discount_factors)/freq)
 
 def required_return(current, goal, years, inflation=0.0, contributions_pv=0.0):
-    """Return needed to reach a goal; inflation added for a nominal target."""
+    """Nominal annual return needed to reach a goal stated in today's money: (1+real)*(1+inflation)-1."""
     if current <= 0 or years <= 0: raise ValueError("current and years must be positive")
     real = ((goal - contributions_pv)/current) ** (1/years) - 1
     return (1+real)*(1+inflation) - 1
