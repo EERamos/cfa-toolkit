@@ -7,8 +7,13 @@ Site: `docs/index.html` (GitHub Pages: Settings → Pages → main /docs)
 
 ## Calculators
 Time value of money · rates & returns · Sharpe · portfolio math · regression ·
-WACC & CAPM · FSA ratios (DuPont pieces) · bond price & duration ·
-Gordon growth & P/E · option payoff & put-call parity · FX forward · ethics checklist.
+WACC & CAPM · FSA ratios · bond price & duration ·
+Gordon growth & P/E · option payoff & put-call parity · FX forward · ethics checklist ·
+hypothesis test (z/t) · Bayes & probability tree · Monte Carlo simulation ·
+working capital (CCC) · DuPont (3- and 5-factor) · inventory FIFO/LIFO ·
+bond convexity & YTM · equity multiples & EV/EBITDA · futures pricing (cost of carry) ·
+swaps basics · portfolio IPS/risk (required return, safety-first, Sortino, Treynor) ·
+alternative investments fees (2-and-20, DPI/RVPI/TVPI). 24 calculators total.
 
 ## Inventory of source slide set (topic names only, 93 PDFs)
 | Topic area | Modules | Module topics |
