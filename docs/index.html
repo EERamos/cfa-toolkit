@@ -265,7 +265,7 @@ bayes(){const p=val("bayes","prior")/100,tp=val("bayes","tp")/100,fp=val("bayes"
  set("bayes",`After a positive test: ${fmt(post)}%  (prior was ${fmt(p*100,1)}%)`,
  bars([["prior",p*100,MUT],["posterior",post,T]],{vfmt:v=>fmt(v,1)+"%",xlab:"probability it is true"}))},
 mc(){const s0=val("mc","s0"),mu=val("mc","mu")/100,sd=val("mc","sd")/100,n=val("mc","n");if(!(s0>0&&n>0))return bad("mc");
- let seed=42;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
+ let seed=42;const rnd=()=>{seed=(Math.imul(seed,1103515245)+12345)&0x7fffffff;return seed/2147483648};
  const ends=[];for(let i=0;i<4000;i++){let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();
   const g=Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);
   ends.push(s0*Math.exp((mu-.5*sd*sd)*n+sd*Math.sqrt(n)*g))}
