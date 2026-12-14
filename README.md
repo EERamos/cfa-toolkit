@@ -16,6 +16,10 @@ bond convexity & YTM · equity multiples & EV/EBITDA · futures pricing (cost of
 swaps basics · portfolio IPS/risk (required return, safety-first, Sortino, Treynor) ·
 alternative investments fees (2-and-20, DPI/RVPI/TVPI). 24 calculators total.
 
+The site shows the core of each card. Five-factor DuPont, EV/EBITDA, put-call parity,
+probability-tree expected value, Sortino, Treynor, RVPI, annuity PV, EAR and the par swap
+rate are in the Python package (`cfa_toolkit/calculators.py`) only.
+
 ## Inventory of source slide set (topic names only, 93 PDFs)
 | Topic area | Modules | Module topics |
 |---|---:|---|
