@@ -293,13 +293,14 @@ dupont(){const rev=val("dupont","rev"),ni=val("dupont","ni"),as=val("dupont","as
  if(!rev||!as||!eq)return bad("dupont");const m=ni/rev*100,t=rev/as,l=as/eq;
  set("dupont",`Margin ${fmt(m,1)}% × Turnover ${fmt(t)} × Leverage ${fmt(l)} = ROE ${fmt(ni/eq*100,1)}%`,
  bars([["margin %",m,TE],["turnover ×",t*10,G],["leverage ×",l*10,T],["ROE %",ni/eq*100,INK]],{vfmt:v=>fmt(v,1),xlab:"turnover & leverage shown ×10"}))},
-inv(){const layers=[[val("inv","q1"),val("inv","c1")],[val("inv","q2"),val("inv","c2")]],sold=val("inv","sold");
+inv(){const layers=[[val("inv","q1"),val("inv","c1")],[val("inv","q2"),val("inv","c2")]],sold=val("inv","sold"),avail=layers[0][0]+layers[1][0];
+ if(!(sold>=0&&sold<=avail&&layers.every(([q,c])=>q>=0&&c>=0)))return bad("inv",`Units sold must be between 0 and the ${fmt(avail,0)} units available.`);
  const cogs=ord=>{let r=sold,c=0;for(const[q,cost]of ord){const t=Math.min(q,r);c+=t*cost;r-=t}return c};
  const f=cogs(layers),l=cogs([...layers].reverse());
  set("inv",`FIFO COGS = ${money(f)}  ·  LIFO COGS = ${money(l)}  ·  difference ${money(Math.abs(l-f))}`,
  bars([["FIFO",f,TE],["LIFO",l,T]],{vfmt:v=>money(v),xlab:"cost of goods sold"}))},
-ddm(){const d1=val("ddm","d1"),ke=val("ddm","ke"),g=val("ddm","g");if(ke<=g)return bad("ddm");
- const pts=[];for(let gg=-2;gg<ke-0.4;gg+=0.25)pts.push([gg,d1/((ke-gg)/100)]);
+ddm(){const d1=val("ddm","d1"),ke=val("ddm","ke"),g=val("ddm","g");if(!(ke>g))return bad("ddm","Required return must be above dividend growth.");
+ const pts=[];for(let gg=Math.min(-2,g);gg<ke-0.4;gg+=0.25)pts.push([gg,d1/((ke-gg)/100)]);
  set("ddm",`Value = ${money(d1/((ke-g)/100))}  ·  at growth ${fmt(g,1)}%`,
  lineChart(pts,{area:1,marker:[g,d1/((ke-g)/100)],xlab:"dividend growth %  →",yfmt:v=>money(v)}))},
 mult(){const p=val("mult","price"),eps=val("mult","eps"),sps=val("mult","sps"),bps=val("mult","bps"),div=val("mult","div");
