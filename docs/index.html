@@ -329,7 +329,7 @@ fut(){const spot=val("fut","spot"),r=val("fut","r"),st=val("fut","storage"),cv=v
  set("fut",`Futures = ${money(spot*Math.exp(carry*n))}  ·  net carry ${fmt(carry*100)}% / year`,
  lineChart(pts,{area:1,xlab:"years to delivery",yfmt:v=>money(v)}))},
 swap(){const notional=val("swap","notional"),fixed=val("swap","fixed")/100,mkt=val("swap","mkt")/100,n=Math.round(val("swap","n"));
- const value=y=>{if(y===0)return notional*(fixed)*n*0;let fp=0;for(let t=1;t<=n;t++)fp+=notional*fixed/(1+y)**t;return notional*(1-1/(1+y)**n)-fp};
+ const value=y=>{let fp=0;for(let t=1;t<=n;t++)fp+=notional*fixed/(1+y)**t;return notional*(1-1/(1+y)**n)-fp};
  const pts=[];for(let yy=0.2;yy<=Math.max(10,mkt*100+4);yy+=0.25)pts.push([yy,value(yy/100)]);
  set("swap",`Value to fixed payer = ${money(value(mkt))}  ·  break-even at the fixed rate`,
  lineChart(pts,{zero:1,marker:[mkt*100,value(mkt)],xlab:"market rate %  →",yfmt:v=>money(v)}))},
