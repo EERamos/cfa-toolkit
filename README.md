@@ -1,7 +1,7 @@
-# CFA Toolkit — original study calculators
+# CFA Toolkit, original study calculators
 
 A gift-ready, original toolkit inspired by CFA Level I (2026) topic areas.
-**Not affiliated with or endorsed by CFA Institute. No slide or curriculum text is reproduced** — only topic-area names are cited; every definition, example and line of code here is original.
+**Not affiliated with or endorsed by CFA Institute. No slide or curriculum text is reproduced**, only topic-area names are cited; every definition, example and line of code here is original.
 
 Site: `docs/index.html` (GitHub Pages: Settings → Pages → main /docs)
 
