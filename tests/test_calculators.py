@@ -12,7 +12,7 @@ def test_all():
     close(gordon_growth(2,.10,.03),28.571428571428573); close(pe_valuation(5,15),75)
     close(call_payoff(120,100,5),15); close(put_payoff(80,100,5),15)
     close(put_call_parity_call(5,100,100,.05,1),9.761904761904763)
-    close(fx_forward(20,.10,.05,1),20.952380952380953); assert len(ETHICS_CHECKLIST)==7
+    close(fx_forward(20,.10,.05,1),20.952380952380953); assert len(ETHICS_CHECKLIST)==8
 
 def test_expansion():
     close(z_stat(52,50,10,100),2.0); close(t_stat(52,50,10,100),2.0)

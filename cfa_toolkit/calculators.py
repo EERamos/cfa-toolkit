@@ -41,7 +41,7 @@ def put_payoff(spot,strike,premium=0):
     return max(strike-spot,0)-premium
 def put_call_parity_call(put,spot,strike,rate,n): return put+spot-strike/(1+rate)**n
 def fx_forward(spot,rate_dom,rate_for,n): return spot*(1+rate_dom)**n/(1+rate_for)**n
-ETHICS_CHECKLIST=["Act with integrity","Put clients first","Disclose conflicts","Use reasonable care","Do not misrepresent","Keep information confidential","Avoid material nonpublic information misuse"]
+ETHICS_CHECKLIST=["Act with integrity","Put clients first","Disclose conflicts of interest","Use reasonable care and diligence","Do not misrepresent","Keep client information confidential","Do not misuse material nonpublic information","Preserve market integrity"]
 
 # --- Expansion: remaining Level I topic areas (original definitions) ---
 import random
